@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock title %}
+{%block body%}
+<div class="container">
+     <h2>Add a Todo</h2>
+    <form action="/" method="POST">
+  <div class="mb-3">
+    <label for="title" class="form-label">Enter Todo</label>
+    <input type="text" class="form-control" name="title" id="title" >
+  </div>
+  <div class="mb-3">
+    <label for="desc" class="form-label">Todo Descreption</label>
+    <input type="text" class="form-control" name="desc" id="desc">
+  </div>
+  
+  <button type="submit" class="btn btn-dark btn-primary">Submit</button>
+</form>
+</div>
+
+<div class="container my-3">
+
+    <h2>my todo</h2>
+   
+    {%if alltodo|length==0%}
+     <div class="alert alert-danger" role="alert">
+  NO TODO Found
+</div>
+     {%else%}
+      <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Sno.</th>
+      <th scope="col">Title</th>
+      <th scope="col">Descreption</th>
+      <th scope="col">Date of Creation</th>
+      <th scope="col">Action</th>
+    </tr>
+    </tr>
+  </thead>
+  <tbody>
+    {%for todo in alltodo %}
+     <tr>
+      <th scope="row">{{loop.index}}</th>
+      <td>{{todo.title}}</td>
+      <td>{{todo.desc}}</td>
+      <td>{{todo.date_created}}</td>
+      <td>
+        <a href="/delete/{{todo.sno}}" type="button" class="btn btn-success btn-outline-dark btn-sm mx-2" >Delete</button>
+        <a href="/update/{{todo.sno}}" type="button" class="btn btn-success btn-outline-dark btn-sm mx-2" >update</button>
+     </td>
+    </tr>  
+    {%endfor%}
+    </tbody>
+</table>
+    {% endif %}
+   
+  
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+{%endblock body%}
